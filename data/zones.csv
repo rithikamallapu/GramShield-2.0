@@ -1,0 +1,6 @@
+zone_id,name,direction,lat,lon,entry_chainage_m,sign_status,sign_chainage_m,sign_distance_m,sign_legibility_m,occlusion_m,gradient_pct,target_kmh,posted_kmh,visibility_m,weather,school,market,bus_stop,health_centre,source,observed_at,quality
+Z01,Synthetic Village A,eastbound,17.005,78.045,4817.260946682827,present,4717.260946682827,100,100,100,0,30,,100,dry,true,false,false,false,synthetic,,assumed
+Z02,Synthetic Village B,eastbound,17.02,78.09,9884.451890396129,present,9734.451890396129,150,100,100,-4,30,,100,dry,false,true,false,false,synthetic,,assumed
+Z03,Synthetic Village C,eastbound,17.014,78.135,14715.442015911602,unknown,,,,,0,30,,100,dry,unknown,unknown,false,false,synthetic,,assumed
+Z04,Synthetic Village D,eastbound,17.028,78.18,19746.920890550056,confirmed_absent,,,,,2,30,,100,dry,true,true,false,false,synthetic,,assumed
+Z05,Synthetic Village E,westbound,17.025,78.225,24542.99268734931,present,24842.99268734931,300,100,100,4,30,,100,dry,false,false,false,false,synthetic,,assumed

@@ -1,0 +1,12 @@
+{
+ "severity_caveat":"Relative speed-severity index (indicative). Entry speed is not impact speed. This ratio does not predict harm.",
+ "survey":"Survey required before assessment.",
+ "absent":"No warning recorded after confirming absence.",
+ "late":"The sign is readable too late.",
+ "short":"Insufficient warning distance.",
+ "covered":"Distance covers the modelled transition.",
+ "infeasible":"The gradient prevents the assumed deceleration.",
+ "labels":["Required (m)","Deficit (m)","Entry (km/h)"],
+ "review":"Candidates for engineering review",
+ "footer":"Screening result, not an approved audit."
+}

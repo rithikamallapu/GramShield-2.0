@@ -1,0 +1,31 @@
+{
+  "shift_sign": {
+    "cost_tier": "low",
+    "feasible_max_m": null,
+    "label": "assumed"
+  },
+  "repeat_sign": {
+    "cost_tier": "low",
+    "second_sign_fraction": 0.5,
+    "label": "assumed"
+  },
+  "rumble_strips": {
+    "cost_tier": "low-medium",
+    "t_alert_s": 1.5,
+    "chainage_before_entry_m": null,
+    "label": "assumed"
+  },
+  "speed_table": {
+    "cost_tier": "medium",
+    "cap_kmh": 25,
+    "label": "assumed"
+  },
+  "gateway": {
+    "cost_tier": "medium",
+    "simulated": false
+  },
+  "speed_feedback_sign": {
+    "cost_tier": "medium-high",
+    "simulated": false
+  }
+}

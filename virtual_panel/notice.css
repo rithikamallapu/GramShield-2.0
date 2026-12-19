@@ -1,0 +1,12 @@
+.crossingNotice{
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;
+  background:#eaf7ee;color:#104b34;border:1px solid #b2d3be;border-left:6px solid #187348;
+  padding:12px 18px;border-radius:5px;line-height:1.45;text-align:left;
+  font-variant-numeric:tabular-nums;margin-bottom:10px
+}
+.crossingNotice[hidden]{display:none}
+.crossingNotice.warning{color:#831d15;background:#fff0ed;border-color:#e4a49b;border-left-color:#ba2e20}
+.crossingNotice strong,#phone .crossingNotice strong{font-size:clamp(16px,1.4vw,20px);font-weight:800;color:inherit}
+.crossingNotice small{margin-left:auto;font-size:12px;font-weight:650;color:inherit}
+.crossingNotice div{width:100%;font-size:14px;font-weight:550;color:inherit}
+@media(max-width:700px){.crossingNotice{padding:10px 12px}.crossingNotice small{margin-left:0}.crossingNotice div{font-size:13px}}

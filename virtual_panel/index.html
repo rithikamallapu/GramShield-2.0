@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="notice.css">
+<title>GramShield · Virtual road safety simulation</title></head>
+<body>
+<div id="bootStatus" role="status" style="padding:12px;font:14px Arial;color:#174934">Loading GramShield simulator…</div>
+<script>
+  // A failed script request must not leave the preview permanently empty.
+  const boot=document.getElementById('bootStatus');
+  let bootAttempts=0;
+  function retryBoot(){
+    if(boot.hidden)return;
+    if(bootAttempts++<2){
+      if(window.panelReady)window.panelReady();
+      setTimeout(retryBoot,1800);
+      return;
+    }
+    boot.textContent='Simulator connection delayed. ';
+    const retry=document.createElement('button');
+    retry.textContent='Retry connection';
+    retry.onclick=()=>location.reload();
+    boot.append(retry);
+  }
+  setTimeout(retryBoot,1800);
+</script>
+<main id="dashboard" hidden>
+<header><strong><i class="wordmark">GramShield　</i>Virtual road safety simulation</strong><b id="fullscreenConnection" class="connection"></b><span>Simulated vehicle data</span>
+<button id="expand" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>Fullscreen</span></button></header>
+<div id="remote" hidden><span class="connection" id="connection"></span>
+<button id="showQR" aria-expanded="false" aria-controls="pairing">Show QR code</button>
+<a id="pair" target="_blank" rel="noopener">Open phone controller</a><button id="copy">Copy link</button>
+<span id="linkScope"></span></div>
+<div id="pairing" hidden>
+<div id="qr"></div>
+<div><strong id="pairTitle">Drive from your phone</strong>
+<p id="pairHint"></p>
+<button id="pairStep" hidden></button>
+<p id="pairAlternative" hidden></p>
+<p>When connected, tap <b>Start</b>. Hold <b>Accelerator</b> or <b>Brake</b> and release to coast. Keep both screens active.</p></div></div>
+<div id="error" role="alert" hidden></div>
+<section id="crossingNotice" class="crossingNotice" aria-live="polite" hidden></section>
+<section class="road" aria-label="Virtual highway with three paired infrared gates">
+<div id="scene"></div>
+<div id="sensors"></div>
+<div id="conditions"></div>
+<div class="board">
+<div class="speed"><b id="current">—</b><small>km/h</small></div>
+<div class="lead"><small id="vehicleName"></small><b id="guidance" aria-live="polite"></b></div>
+<div><small>Target · km/h</small><b id="goal"></b></div>
+<div><small>Required · m</small><b id="needed"></b></div>
+<div><small>Reduction · km/h</small><b id="reduction">—</b></div>
+<div><small>Virtual UTC</small><b id="clock">00:00:00</b></div>
+</div></section>
+<div class="actions">
+<button id="start">Start Simulation</button>
+<button id="pause" disabled>Pause</button>
+<button id="reset">Reset</button>
+<label class="rate" id="play">Playback<select id="rate"><option value="1">1×</option><option value="3" selected>3×</option><option value="6">6×</option><option value="12">12×</option></select></label>
+<div id="pedals" hidden><button id="brake">↓ Brake</button><button id="accelerate">↑ Accelerator</button></div>
+<span id="phase">Ready</span></div>
+<section class="analysis">
+<div class="profile">
+<div class="heading"><h2>Speed profile <small>km/h</small></h2><span id="runName"></span></div>
+<svg viewBox="0 0 460 154" id="chart" role="img" aria-label="Station readings and target speed"></svg>
+</div>
+<div class="review">
+<div class="heading"><h2>Live diagnostics</h2><span id="events"></span></div>
+<div class="totals"><div>Entry compliant<b id="compliant">—</b></div><div>Sustained<b id="sustained">—</b></div><div>Rebounds<b id="rebounds">—</b></div></div>
+<div id="notice" role="status"></div>
+</div></section>
+<section id="driveLink" aria-live="polite" hidden><strong>Linked drive · Safety Simulation &amp; Safety Analysis</strong><span id="predicted"></span><p id="recommend"></p></section>
+<section id="summary" hidden><div class="heading"><h2>Session summary</h2><button id="report">Download session report</button></div><div id="reportBody"></div></section>
+<div class="bottom"><h2>Station messages &amp; findings</h2>
+<div id="downloads"><button id="csv" disabled>Readings CSV</button><button id="json" disabled>JSONL</button><button id="audit" disabled>Audit CSV</button></div></div>
+<div class="scroll"><table><thead><tr><th>Vehicle</th><th>Virtual UTC</th><th>Station</th><th>km/h</th><th>Finding at crossing</th></tr></thead><tbody id="log"></tbody></table></div>
+</main>
+<main id="phone" hidden>
+<div class="heading"><strong>GramShield</strong><span id="linkState" class="connection">Pairing</span></div>
+<h1>Mobile Remote Control</h1>
+<p>Virtual road safety simulation · Simulated vehicle data</p>
+<div class="dial"><div id="phoneVehicle"></div><b id="phoneSpeed">—</b> km/h<div id="phoneStatus"></div></div>
+<div class="phoneActions"><button id="phoneStart">Start</button><button id="phonePause">Pause</button><button id="phoneReset">Reset</button></div>
+<div class="phonePedals"><button id="phoneBrake">Brake</button><button id="phoneAccel">Accelerator</button></div>
+<section id="phoneNotice" class="crossingNotice" aria-live="polite" hidden></section>
+<p>Hold a pedal to change speed. Release to coast.</p>
+</main>
+<script>
+  // Retry a failed asset in this frame without reloading the app or changing
+  // the controller URL. The panel starts only after its dependencies load.
+  function loadAsset(path, retry=false){
+    return new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src=path+(retry?'?retry=1':'');
+      script.onload=resolve;
+      script.onerror=()=>{
+        script.remove();
+        if(retry)reject(new Error(path));
+        else setTimeout(()=>resolve(loadAsset(path,true)),500);
+      };
+      document.head.appendChild(script);
+    });
+  }
+  Promise.all(['vendor/qrcode.js','motion.js','scene.js'].map(path=>loadAsset(path)))
+    .then(()=>loadAsset('panel.js'))
+    .catch(()=>{bootAttempts=2;retryBoot()});
+</script>
+</body></html>
