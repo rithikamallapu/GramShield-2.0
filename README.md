@@ -116,6 +116,49 @@ Unknown reading ranges block a recorded response estimate. A confirmed absence r
 Treatments are conditional scenarios. Two readable signs assume independent response. Strips assume an alert for every non-responder. The entry table imposes an ideal cap with a separate braking check. Neither performance nor local costs have been established. No treatment should be installed from this output alone.
 
 ## Roles
+## IIT Madras Road Safety Hackathon 2027
+
+**Team:** DATA DOCS
+
+**Theme:** Safer Speeds on Rural Roads and Highways
+
+## Project Overview
+
+GramShield 2.0 is a software-based rural highway safety
+screening and decision-support platform designed to
+evaluate warning-distance adequacy, vehicle speed
+compliance and speed rebound near village entrances.
+
+## Project Links
+
+- [Live Application](https://gramshield.streamlit.app/)
+- [Demo Video](https://drive.google.com/file/d/1_t06qM-8E5HweYW8ezQURF0I7WUBsPcn/view?usp=drive_link)
+- [Pitch Deck](https://drive.google.com/file/d/1ekLITPl2FQEWRTI2CdfQKP1wmjtb4wkB/view?usp=drive_link)
+- [Idea Submission](https://drive.google.com/file/d/1UgYG3uelkpE9FB6JbKMrGLXYBYR7jD3o/view?usp=drive_link)
+
+## Team DATA DOCS
+
+| Name | Designation |
+|------|-------------|
+| Mallapu Rithika | Team Leader |
+| Srishanth Reddy | Team Member |
+| GUJJARI VYSHNAVI | Team Member |
+| Sanjana Muriki | Team Member |
+
+## Core Modules
+
+- Road Intelligence
+- Speed Monitoring
+- Safety Simulation
+- Safety Analysis
+
+## Project Status
+
+Working software proof of concept with virtual
+sensor simulation and mobile remote control.
+
+Physical roadside sensor integration and field
+validation are proposed future developments.
 
 A transport engineer verifies standards and geometry, an analyst maintains assumptions and comparisons, a hardware integrator checks timing and scale, and a reviewer signs off on evidence and any field work. These are suggested responsibilities. See docs for the calibration and stakeholder protocols.
 
